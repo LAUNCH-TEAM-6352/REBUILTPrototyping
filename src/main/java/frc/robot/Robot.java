@@ -194,6 +194,8 @@ public class Robot extends TimedRobot
             // No valid game data yet; just return:
             return;
         }
+
+        // Get the high scoring auto alliance:
         var highScoringAutoAlliance = 
             gameData.charAt(0) ==  'R'
                 ? Alliance.Red
