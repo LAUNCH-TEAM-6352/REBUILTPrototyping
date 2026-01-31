@@ -6,6 +6,7 @@ package frc.robot.commands;
 
 import edu.wpi.first.wpilibj.DriverStation;
 import frc.robot.Constants.TeleopSegment;
+import frc.robot.Util;
 
 /**
  * A command that runs at some point before a teleop segment starts.
@@ -22,6 +23,6 @@ public class ProcessPreSegment extends TeleopSegmentCommand
     @Override
     public void initialize()
     {
-        System.out.println(DriverStation.getMatchTime() + ": Pre " + segment.toString() + "; Hub " + (isHubActive ? "Active" : "Inactive"));
+        System.out.println(Util.round(DriverStation.getMatchTime(), 2) + ": Pre " + segment.toString() + "; Hub " + (isHubActive ? "Active" : "Inactive"));
     }
 }

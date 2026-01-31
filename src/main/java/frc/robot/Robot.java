@@ -8,9 +8,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.TimedRobot;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
+import frc.robot.Constants.DashboardConstants;
 import frc.robot.Constants.MatchPeriodTimes;
 import frc.robot.Constants.TeleopSegment;
 import frc.robot.commands.ProcessPreSegment;
@@ -31,6 +34,7 @@ public class Robot extends TimedRobot
     private int nextTeleopSegmentCommandIndex = 0;
 
     private final RobotContainer m_robotContainer;
+    private double lastMatchTime = -1.0;
 
     /**
      * This function is run when the robot is first started up and should be used for any
@@ -77,6 +81,7 @@ public class Robot extends TimedRobot
     public void autonomousInit()
     {
         m_autonomousCommand = m_robotContainer.getAutonomousCommand();
+        lastMatchTime = -1.0;
 
         // schedule the autonomous command (example)
         if (m_autonomousCommand != null)
@@ -89,6 +94,13 @@ public class Robot extends TimedRobot
     @Override
     public void autonomousPeriodic()
     {
+        // Get current match time rounded up to nearest second:
+        var matchTime = Math.ceil(DriverStation.getMatchTime());
+        if (matchTime != lastMatchTime)
+        {
+            lastMatchTime = matchTime;
+            SmartDashboard.putNumber(DashboardConstants.MATCH_TIME_KEY, matchTime);
+        }   
     }
 
     @Override
@@ -103,6 +115,8 @@ public class Robot extends TimedRobot
             m_autonomousCommand.cancel();
         }
 
+        lastMatchTime = -1.0;
+
         // Initialize segment commands with a command indicating that TELEOP TRANSITION SHIFT has started.
         // The clearing of the comands list and resetting of the index allows us to run
         // multiple tests without restarting the robot code.
@@ -115,6 +129,14 @@ public class Robot extends TimedRobot
     @Override
     public void teleopPeriodic()
     {
+        // Get current match time rounded up to nearest second:
+        var matchTime = Math.ceil(DriverStation.getMatchTime());
+        if (matchTime != lastMatchTime)
+        {
+            lastMatchTime = matchTime;
+            SmartDashboard.putNumber(DashboardConstants.MATCH_TIME_KEY, matchTime);
+        }  
+
         // See if need to build out the list of teleop segment commands:
         if (teleopSegmentCommands.size() == 1)
         {
@@ -122,7 +144,6 @@ public class Robot extends TimedRobot
         }
 
         // Schedule any commands that have not run yet and whose time has come:
-        var matchTime = DriverStation.getMatchTime();
         while (nextTeleopSegmentCommandIndex < teleopSegmentCommands.size())
         {
             var command = teleopSegmentCommands.get(nextTeleopSegmentCommandIndex);
@@ -175,10 +196,11 @@ public class Robot extends TimedRobot
         }
         var highScoringAutoAlliance = 
             gameData.charAt(0) ==  'R'
-                ? DriverStation.Alliance.Red
-                : DriverStation.Alliance.Blue;
+                ? Alliance.Red
+                : Alliance.Blue;
 
         System.out.println("High Scoring Auto Alliance: " + highScoringAutoAlliance);
+        SmartDashboard.putString(DashboardConstants.AUTO_HIGH_SCORER_KEY, highScoringAutoAlliance == Alliance.Red ? DashboardConstants.RED : DashboardConstants.BLUE);
 
         // Try to get the alliance the robot is on:
         var driverStationAlliance = DriverStation.getAlliance();
