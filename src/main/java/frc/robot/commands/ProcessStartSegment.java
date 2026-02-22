@@ -15,9 +15,9 @@ import frc.robot.Util;
  */
 public class ProcessStartSegment extends TeleopSegmentCommand
 {
-    public ProcessStartSegment(double runTime, TeleopSegment segment, boolean isHubActive)
+    public ProcessStartSegment(TeleopSegment segment, boolean isHubActive)
     {
-        super(runTime, segment, isHubActive);
+        super(segment, isHubActive);
     }
 
     // Called when the command is initially scheduled.
@@ -26,5 +26,6 @@ public class ProcessStartSegment extends TeleopSegmentCommand
     {
         SmartDashboard.putBoolean(DashboardConstants.HUB_ACTIVE_KEY, isHubActive);
         System.out.println(Util.round(DriverStation.getMatchTime(), 2) + ": Start " + segment.toString() + "; Hub " + (isHubActive ? "Active" : "Inactive"));
+        System.out.println("The answer is " + SmartDashboard.getNumber("The Answer", -1));
     }
 }

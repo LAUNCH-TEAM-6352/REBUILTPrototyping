@@ -5,6 +5,7 @@
 package frc.robot.commands;
 
 import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.Constants.TeleopSegment;
 import frc.robot.Util;
 
@@ -14,9 +15,9 @@ import frc.robot.Util;
 public class ProcessPreSegment extends TeleopSegmentCommand
 {
     /** Creates a new ProcessPrePeriod. */
-    public ProcessPreSegment(double runTime, TeleopSegment segment, boolean isHubActive)
+    public ProcessPreSegment(TeleopSegment segment, boolean isHubActive)
     {
-        super(runTime, segment, isHubActive);
+        super(segment, isHubActive);
     }
 
     // Called when the command is initially scheduled.
@@ -24,5 +25,6 @@ public class ProcessPreSegment extends TeleopSegmentCommand
     public void initialize()
     {
         System.out.println(Util.round(DriverStation.getMatchTime(), 2) + ": Pre " + segment.toString() + "; Hub " + (isHubActive ? "Active" : "Inactive"));
+        System.out.println("The answer is " + SmartDashboard.getNumber("The Answer", -1));
     }
 }

@@ -14,9 +14,6 @@ import frc.robot.Constants.TeleopSegment;
  */
 public abstract class TeleopSegmentCommand extends Command
 {
-    // The match time at which this command will be run:
-    protected double runTime;
-
     // The segment to which this command applies:
     protected TeleopSegment segment;
 
@@ -24,17 +21,10 @@ public abstract class TeleopSegmentCommand extends Command
     protected boolean isHubActive;
 
     /** Creates a new TeleopSegmentCommand. */
-    public TeleopSegmentCommand(double runTime, TeleopSegment segment, boolean isHubActive)
+    public TeleopSegmentCommand(TeleopSegment segment, boolean isHubActive)
     {
-        this.runTime = runTime;
         this.segment = segment;
         this.isHubActive = isHubActive;
-    }
-
-    // Returns the match time at which this command runs:
-    public double getRunTime()
-    {
-        return runTime;
     }
 
     /**
