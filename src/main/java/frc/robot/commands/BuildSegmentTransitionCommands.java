@@ -10,6 +10,7 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
+import edu.wpi.first.wpilibj2.command.WaitUntilCommand;
 import frc.robot.Constants.DashboardConstants;
 import frc.robot.Constants.MatchSegmentTimes;
 import frc.robot.Constants.TeleopSegment;
@@ -48,51 +49,51 @@ public class BuildSegmentTransitionCommands extends Command
         // Build out the rest of the teleop segment commands:
         var commandGroup = new SequentialCommandGroup();
         commandGroup.addCommands(
-            new FixedWaitUntilCommand(MatchSegmentTimes.SHIFT_1_START + MatchSegmentTimes.PRE_SEGMENT_OFFSET),
+            new WaitUntilCommand(MatchSegmentTimes.SHIFT_1_START + MatchSegmentTimes.PRE_SEGMENT_OFFSET),
             new ProcessPreSegment(TeleopSegment.SHIFT_1, isHubActive)
         );
         commandGroup.addCommands(
-            new FixedWaitUntilCommand(MatchSegmentTimes.SHIFT_1_START),
+            new WaitUntilCommand(MatchSegmentTimes.SHIFT_1_START),
             new ProcessStartSegment(TeleopSegment.SHIFT_1, isHubActive)
         );
 
         isHubActive = !isHubActive;
         commandGroup.addCommands(
-            new FixedWaitUntilCommand(MatchSegmentTimes.SHIFT_2_START + MatchSegmentTimes.PRE_SEGMENT_OFFSET),
+            new WaitUntilCommand(MatchSegmentTimes.SHIFT_2_START + MatchSegmentTimes.PRE_SEGMENT_OFFSET),
             new ProcessPreSegment(TeleopSegment.SHIFT_2, isHubActive)
         );
         commandGroup.addCommands(
-            new FixedWaitUntilCommand(MatchSegmentTimes.SHIFT_2_START),
+            new WaitUntilCommand(MatchSegmentTimes.SHIFT_2_START),
             new ProcessStartSegment(TeleopSegment.SHIFT_2, isHubActive)
         );
 
         isHubActive = !isHubActive;
         commandGroup.addCommands(
-            new FixedWaitUntilCommand(MatchSegmentTimes.SHIFT_3_START + MatchSegmentTimes.PRE_SEGMENT_OFFSET),
+            new WaitUntilCommand(MatchSegmentTimes.SHIFT_3_START + MatchSegmentTimes.PRE_SEGMENT_OFFSET),
             new ProcessPreSegment(TeleopSegment.SHIFT_3, isHubActive)
         );
         commandGroup.addCommands(
-            new FixedWaitUntilCommand(MatchSegmentTimes.SHIFT_3_START),
+            new WaitUntilCommand(MatchSegmentTimes.SHIFT_3_START),
             new ProcessStartSegment(TeleopSegment.SHIFT_3, isHubActive)
         );
 
         isHubActive = !isHubActive;
         commandGroup.addCommands(
-            new FixedWaitUntilCommand(MatchSegmentTimes.SHIFT_4_START + MatchSegmentTimes.PRE_SEGMENT_OFFSET),
+            new WaitUntilCommand(MatchSegmentTimes.SHIFT_4_START + MatchSegmentTimes.PRE_SEGMENT_OFFSET),
             new ProcessPreSegment(TeleopSegment.SHIFT_4, isHubActive)
         );
         commandGroup.addCommands(
-            new FixedWaitUntilCommand(MatchSegmentTimes.SHIFT_4_START),
+            new WaitUntilCommand(MatchSegmentTimes.SHIFT_4_START),
             new ProcessStartSegment(TeleopSegment.SHIFT_4, isHubActive)
         );
 
         isHubActive = true;
         commandGroup.addCommands(
-            new FixedWaitUntilCommand(MatchSegmentTimes.END_GAME_START + MatchSegmentTimes.PRE_SEGMENT_OFFSET),
+            new WaitUntilCommand(MatchSegmentTimes.END_GAME_START + MatchSegmentTimes.PRE_SEGMENT_OFFSET),
             new ProcessPreSegment(TeleopSegment.END_GAME, isHubActive)
         );
         commandGroup.addCommands(
-            new FixedWaitUntilCommand(MatchSegmentTimes.END_GAME_START),
+            new WaitUntilCommand(MatchSegmentTimes.END_GAME_START),
             new ProcessStartSegment(TeleopSegment.END_GAME, isHubActive)
         );
 

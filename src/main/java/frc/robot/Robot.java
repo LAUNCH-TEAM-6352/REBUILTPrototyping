@@ -4,11 +4,7 @@
 
 package frc.robot;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import edu.wpi.first.wpilibj.DriverStation;
-import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -20,10 +16,7 @@ import frc.robot.Constants.DashboardConstants;
 import frc.robot.Constants.MatchSegmentTimes;
 import frc.robot.Constants.TeleopSegment;
 import frc.robot.commands.BuildSegmentTransitionCommands;
-import frc.robot.commands.FixedWaitUntilCommand;
-import frc.robot.commands.ProcessPreSegment;
 import frc.robot.commands.ProcessStartSegment;
-import frc.robot.commands.TeleopSegmentCommand;
 
 /**
  * The methods in this class are called automatically corresponding to each mode, as described in
@@ -119,7 +112,7 @@ public class Robot extends TimedRobot
         var commandGroup = new SequentialCommandGroup();
         commandGroup.addCommands(
             new ProcessStartSegment(TeleopSegment.TRANSITION_SHIFT, true),
-            new FixedWaitUntilCommand(MatchSegmentTimes.BUILD_SEGMENT_TRANSITION_COMMANDS),
+            new WaitUntilCommand(MatchSegmentTimes.BUILD_SEGMENT_TRANSITION_COMMANDS),
             new BuildSegmentTransitionCommands()
         );
         CommandScheduler.getInstance().schedule(commandGroup);

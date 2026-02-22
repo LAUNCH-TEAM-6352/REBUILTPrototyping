@@ -20,6 +20,6 @@ public class FixedWaitUntilCommand extends WaitUntilCommand
     /** Creates a new FixedWaitUntilCommand. */
     public FixedWaitUntilCommand(double time)
     {
-        super(() -> time - Timer.getMatchTime() >= 0 );
+        super(() -> Timer.getMatchTime() - time < 0 );
     }
 }
