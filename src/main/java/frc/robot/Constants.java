@@ -26,11 +26,12 @@ public final class Constants
         public static final String BLUE = Color.kBlue.toHexString();
     }
 
-    public static class MatchPeriodTimes
+    public static class MatchSegmentTimes
     {
         // The following times are in seconds and indicate the remaining match time
         // in the TELEOP period at the start of the various sub-periods.
         public static final double TRANSITION_SHIFT_START = 140;
+        public static final double BUILD_SEGMENT_TRANSITION_COMMANDS = 139;
         public static final double SHIFT_1_START = 130;
         public static final double SHIFT_2_START = 105;
         public static final double SHIFT_3_START = 80;
