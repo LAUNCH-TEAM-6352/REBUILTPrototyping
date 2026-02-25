@@ -4,10 +4,18 @@
 
 package frc.robot;
 
+import java.util.Optional;
+
+import edu.wpi.first.networktables.NetworkTableEntry;
+import edu.wpi.first.networktables.NetworkTableInstance;
+import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
+import frc.robot.Constants.OperatorConstants;
+import frc.robot.subsystems.Motor1;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -17,13 +25,27 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
  */
 public class RobotContainer
 {
+    private final Optional<Motor1> motor1;
+
+    private final CommandXboxController gamepad = DriverStation.isJoystickConnected(OperatorConstants.GAMEPAD_PORT)
+            ? new CommandXboxController(OperatorConstants.GAMEPAD_PORT)
+            : null;
+
+    private final NetworkTableEntry llThrottleEntry = NetworkTableInstance.getDefault().getTable("limelight-sky").getEntry("throttle_set");
+
     /** The container for the robot. Contains subsystems, OI devices, and commands. */
     public RobotContainer()
     {
+        String gameData = DriverStation.getGameSpecificMessage().toLowerCase();
+
+        motor1 = gameData.contains("-m1-")
+            ? Optional.of(new Motor1())
+            : Optional.empty();
+
         // Configure the trigger bindings
         configureBindings();
 
-        SmartDashboard.putNumber("The Answer", 42);
+        configureDashboard();
     }
 
     /**
@@ -37,6 +59,26 @@ public class RobotContainer
      */
     private void configureBindings()
     {
+        motor1.ifPresent(this::configueBindinfgs);
+    }
+
+    private void configueBindinfgs(Motor1 talon)
+    {
+        if (gamepad != null)
+        {
+            gamepad.b().onTrue(talon.goOutCommand());
+            gamepad.x().onTrue(talon.goHomeCommand());
+            gamepad.leftBumper().onTrue(talon.resetCommand());
+        }
+    }
+
+    private void configureDashboard()
+    {
+        SmartDashboard.putNumber("The Answer", 42);
+        SmartDashboard.putNumber("M1 Out Pos", 500);
+
+        SmartDashboard.putData("LL Throttle On", new InstantCommand(() -> llThrottleEntry.setNumber(200)));
+        SmartDashboard.putData("LL Throttle Off", new InstantCommand(() -> llThrottleEntry.setNumber(0)));
     }
 
     /**
